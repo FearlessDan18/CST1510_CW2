@@ -7,6 +7,13 @@ Run:  streamlit run 02_widgets_and_reruns.py
 """
 
 import streamlit as st
+if "decrease_count" not in st.session_state:
+    st.session_state.decrease_count = 0
+
+if st.button("Subtract one"):
+    st.session_state.decrease_count -= 1
+
+st.write("Decreased total:", st.session_state.decrease_count)
 
 # --- 1. Widgets return their current value ---------------------------
 
@@ -45,3 +52,10 @@ st.write("Total clicks:", st.session_state.count)
 # 2. Add your own st.session_state counter that decreases instead of increases.
 # 3. Explain, in one sentence, why a plain Python variable cannot be used to
 #    count clicks across reruns, but st.session_state can.
+
+
+if st.checkbox("Show message"):
+# session_state is needed because when I click a button
+
+
+    st.write("The box is ticked.")
