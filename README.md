@@ -1,35 +1,122 @@
-# CST1510_CW2
-# CST1510 Coursework 2
+<div align="center">
+
 # COVID-19 Data Console
+# Live app: https://daniel-cw2-covid.streamlit.app/
+**Put it under your # COVID-19 Data Console heading in README.md, then save.**
 
-**Live app:** https://daniel-cw2-covid.streamlit.app/
+[![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
 
-## What it does
-This application enables users to register and login in order to view the COVID-19 data. Once logged in the user using it is able to look at the data search for certain details and sort the records to make the data clearer.
+[Demo Video](https://link-to-video) 
 
-## Data
-Source: https://disease.sh/v3/covid-19/countries
-Each row is a country with info on covid-19. I kept 8 columns: country, continent, cases, deaths, recovered, tests, population and active. Any rows that had NA’s in the case or continent column were dropped to keep the data clean. The cleaned up data was then saved as a csv file and loaded into the db.
+<div align="center">
+<img src="dashboard.png" alt="Dashboard screenshot" width="800">
+</div>
 
-## How to run it
-python -m pip install -r requirements.txt
-python fetch_data.py
-python load_data.py
+---
+
+## About
+
+Two or three sentences: the problem the app solves, who it is for, and the data set it uses (with its source).
+
+## Features
+
+- **Secure login** – registration and sign-in with bcrypt-hashed passwords
+- **SQLite database** – full CRUD using parameterised queries
+- **Data page** – filters, metrics and charts built with Streamlit
+- **AI chat page** – ask questions about the data using *(name the AI service)*
+- **External data** – fetched and loaded automatically from *(API / CSV / web)*
+
+## Tech Stack
+
+| Area | Tools |
+|---|---|
+| Language | Python 3.11 |
+| Web app | Streamlit |
+| Database | SQLite |
+| Security | bcrypt, Streamlit secrets |
+| Data | pandas, requests |
+| AI | *(e.g. OpenAI / Gemini API)* |
+
+## Getting Started
+
+**Prerequisites:** Python 3.11+ and Git.
+
+```bash
+git clone https://github.com/your-username/your-repo.git
+cd your-repo
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python fetch_data.py               # download the data
+python load_data.py                # load it into the database
 streamlit run main.py
+```
 
-## How to test it
-python -m pytest
-The tests cover user reg, log-in, passwords, db entries, search, update, delete and AI. They also cover how the application handles bad data.
+### Configuration
 
-## Project structure
- - 'app_model/': This contains the code to connect to the db, manage users, logins, sessions, records and ai functions
- - 'pages/': This contains the different pages in the streamlit app where users can view and interact with the covid-19 data
- - 'tests/': This contains automated tests for User Accounts, DB records, Security and AI’s
- - 'DATA/:' This stores the raw csv’s and db file’s
+API keys are stored in `.streamlit/secrets.toml`. **Never commit this file.**
 
- - 'fetch_data.py:' This collects the covid-19 data from the api at disease.sh and cleans it up.
+```toml
+API_KEY = "your-key-here"
+```
 
- - 'load_data.py:' This loads the data into the db.
+## Usage
 
- - 'main.py:' This runs the main streamlit app.
+1. **Register** a new account and **log in**.
+2. Open the **Data** page to explore, filter and chart the data.
+3. Add, edit or delete records.
+4. Open the **Chat AI** page to ask questions about the data.
 
+<img src="docs/screenshot-login.png" alt="Login page" width="400"> <img src="docs/screenshot-chat.png" alt="Chat AI page" width="400">
+
+## Project Structure
+
+```text
+CST1510_CW2/
+├── main.py              # Streamlit entry point (login / home)
+├── pages/
+│   ├── 1_Data.py        # Data dashboard and CRUD
+│   └── 2_Chat_AI.py     # AI chat assistant
+├── app_model/
+│   ├── db.py            # Database connection
+│   ├── schema.py        # Table definitions
+│   ├── users.py         # User registration and login
+│   └── records.py       # CRUD functions for records
+├── DATA/                # Raw data and SQLite file
+├── fetch_data.py        # Downloads data from the source
+├── load_data.py         # Cleans data and loads it into SQLite
+├── .streamlit/
+│   └── secrets.toml     # API keys (not committed)
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## Security
+
+- Passwords are hashed and salted with **bcrypt**; plain-text passwords are never stored.
+- All SQL uses **parameterised queries** to prevent SQL injection.
+- API keys are kept in `.streamlit/secrets.toml`, which is listed in `.gitignore`.
+- Protected pages check `st.session_state` and redirect logged-out users to the login page.
+
+## Deployment (optional)
+
+To deploy on **Streamlit Community Cloud**:
+
+1. Push the repository to GitHub.
+2. Create a new app at [share.streamlit.io](https://share.streamlit.io) and select `main.py`.
+3. Paste the contents of `secrets.toml` under *Settings → Secrets*.
+
+*If you do not deploy, delete this section and the Live App link above.*
+
+## Author
+
+**Your Name** · Student ID · [GitHub](https://github.com/your-username)
+Built for **CST1510**, Middlesex University.
+
+## Acknowledgements
+
+- **Data:** *name and link to the data source*
+- **Libraries:** [requests](https://docs.python-requests.org/en/latest/index.html),  [Streamlit](https://docs.streamlit.io/), [bcrypt](https://pypi.org/project/bcrypt/), [pandas](https://pandas.pydata.org/)
+- **Generative AI:** *state what you used it for, or "Not used"*
