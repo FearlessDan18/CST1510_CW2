@@ -7,8 +7,7 @@
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
 
-[Demo Video] (https://drive.google.com/file/d/13xwKjpGqPtuv6QsQcFagtM-T1gQDHs4e/view?usp=drive_link)
-
+[Demo Video] (https://github.com/FearlessDan18/CST1510_CW2/releases/download/v1.0/Video.Project.2.mp4)
 <div align="center">
 <img src="dashboard.png" alt="Dashboard screenshot" width="800">
 </div>
