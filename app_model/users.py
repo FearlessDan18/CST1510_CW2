@@ -17,7 +17,18 @@ def is_valid_hash(password, hashed):
     """True if the password matches the stored hash."""
     return bcrypt.checkpw(password.encode("utf-8"), hashed.encode("utf-8"))
 
+class User:
+    """One user of the app."""
 
+    def __init__(self, username, password_hash, role="user"):
+        self.username = username
+        self.password_hash = password_hash
+        self.role = role
+
+    def check_password(self, password):
+        """True if the password matches this user's hash."""
+        return is_valid_hash(password, self.password_hash)
+    
 # ---- SQL: create, read, update, delete -------------------------------------
 
 def add_user(conn, username, password_hash, role="user"):
@@ -76,10 +87,12 @@ def register_user(conn, username, password):
 
 def login_user(conn, username, password):
     """Check a username and password. Returns (True or False, a message)."""
-    user = get_user(conn, username.strip())
-    if user is not None and is_valid_hash(password, user[2]):
-        return True, "Welcome back!"
-    return False, "Wrong username or password."      # same message for both problems
+    row = get_user(conn, username.strip())    # (id, username, password_hash, role)
+    if row is not None:
+        user = User(row[1], row[2], row[3])   # make a User object from the row
+        if user.check_password(password):
+            return True, "Welcome back!"
+    return False, "Wrong username or password."
 
 
 def migrate_users_file(conn, path):
